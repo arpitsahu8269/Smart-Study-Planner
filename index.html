@@ -1,0 +1,282 @@
+<!-- DOCTYPE declaration that tells the browser this is an HTML5 document -->
+<!DOCTYPE html>
+<!-- HTML root element with English language specification -->
+<html lang="en">
+<!-- Head section containing metadata and resource links -->
+<head>
+  <!-- Character encoding declaration for proper text display -->
+  <meta charset="UTF-8" />
+  <!-- Viewport settings for responsive design on mobile devices -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <!-- Title that appears in the browser tab -->
+  <title>Smart Study Planner</title>
+  <!-- Font Awesome icon library from CDN for beautiful icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css"/>
+  <!-- Link to custom CSS stylesheet for styling -->
+  <link rel="stylesheet" href="style.css"/>
+</head>
+<!-- Body section containing all visible content -->
+<body>
+
+<!-- Header section with app title -->
+<header>
+  <div class="header-content">
+    <!-- Main heading with book icon and app title -->
+    <h1><i class="fas fa-book"></i> Smart Study Planner</h1>
+    <!-- Subheading describing the app's purpose -->
+    <p>Organize your learning journey efficiently</p>
+  </div>
+</header>
+
+<!-- Navigation sidebar with buttons to switch between different sections -->
+<nav class="sidebar">
+  <!-- Dashboard button - shows overview stats (set as active by default) -->
+  <button class="nav-btn active" onclick="showSection('dashboard')">
+    <i class="fas fa-chart-line"></i> Dashboard
+  </button>
+  <!-- Subjects button - navigate to subject management section -->
+  <button class="nav-btn" onclick="showSection('subjects')">
+    <i class="fas fa-book-open"></i> Subjects
+  </button>
+  <!-- Tasks button - navigate to task manager section -->
+  <button class="nav-btn" onclick="showSection('tasks')">
+    <i class="fas fa-tasks"></i> Tasks
+  </button>
+  <!-- Schedule button - navigate to schedule planner section -->
+  <button class="nav-btn" onclick="showSection('schedule')">
+    <i class="fas fa-calendar-alt"></i> Schedule
+  </button>
+  <!-- Analytics button - navigate to progress tracking section -->
+  <button class="nav-btn" onclick="showSection('analytics')">
+    <i class="fas fa-chart-pie"></i> Analytics
+  </button>
+  <!-- Settings button - navigate to app preferences section -->
+  <button class="nav-btn" onclick="showSection('settings')">
+    <i class="fas fa-cog"></i> Settings
+  </button>
+</nav>
+
+<!-- DASHBOARD SECTION - Main overview with statistics -->
+<section id="dashboard" class="section active">
+  <div class="section-header">
+    <!-- Dashboard title with icon -->
+    <h2><i class="fas fa-chart-line"></i> Dashboard</h2>
+    <!-- Subtitle -->
+    <p>Your study overview at a glance</p>
+  </div>
+  <!-- Container for statistics cards -->
+  <div class="cards">
+    <!-- Card showing total number of subjects -->
+    <div class="card card-primary">
+      <div class="card-icon"><i class="fas fa-book"></i></div>
+      <div class="card-content">
+        <p class="card-label">Total Subjects</p>
+        <!-- This ID is updated dynamically by JavaScript -->
+        <h3 id="totalSubjects">0</h3>
+      </div>
+    </div>
+    <!-- Card showing total number of tasks -->
+    <div class="card card-info">
+      <div class="card-icon"><i class="fas fa-list-check"></i></div>
+      <div class="card-content">
+        <p class="card-label">Total Tasks</p>
+        <!-- This ID is updated dynamically by JavaScript -->
+        <h3 id="totalTasks">0</h3>
+      </div>
+    </div>
+    <!-- Card showing number of completed tasks -->
+    <div class="card card-success">
+      <div class="card-icon"><i class="fas fa-check-circle"></i></div>
+      <div class="card-content">
+        <p class="card-label">Completed Tasks</p>
+        <!-- This ID is updated dynamically by JavaScript -->
+        <h3 id="completedTasks">0</h3>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SUBJECT MANAGEMENT SECTION - Add and manage subjects -->
+<section id="subjects" class="section hidden">
+  <div class="section-header">
+    <!-- Subjects section title with icon -->
+    <h2><i class="fas fa-book-open"></i> Manage Subjects</h2>
+    <!-- Subtitle -->
+    <p>Add and organize your subjects</p>
+  </div>
+  
+  <!-- Form card for adding new subjects -->
+  <div class="form-card">
+    <h3>Add New Subject</h3>
+    <!-- Form inputs container with flex layout -->
+    <div class="form-group row">
+      <!-- Input field for subject name -->
+      <input id="subjectName" class="form-input" placeholder="Enter subject name" />
+      <!-- Dropdown for selecting priority level -->
+      <select id="priority" class="form-select">
+        <option value="Low">Low Priority</option>
+        <option value="Medium">Medium Priority</option>
+        <option value="High">High Priority</option>
+      </select>
+      <!-- Button to add the subject -->
+      <button class="btn btn-primary" onclick="addSubject()">
+        <i class="fas fa-plus"></i> Add Subject
+      </button>
+    </div>
+  </div>
+
+  <!-- Card displaying list of all subjects -->
+  <div class="content-card">
+    <h3>Your Subjects</h3>
+    <!-- Unordered list that will be populated by JavaScript -->
+    <ul id="subjectList" class="list"></ul>
+  </div>
+</section>
+
+<!-- TASK MANAGER SECTION - Add and track tasks -->
+<section id="tasks" class="section hidden">
+  <div class="section-header">
+    <!-- Tasks section title with icon -->
+    <h2><i class="fas fa-tasks"></i> Task Manager</h2>
+    <!-- Subtitle -->
+    <p>Create and track your study tasks</p>
+  </div>
+  
+  <!-- Form card for adding new tasks -->
+  <div class="form-card">
+    <h3>Add New Task</h3>
+    <!-- Form inputs container with flex layout -->
+    <div class="form-group row">
+      <!-- Input field for task title -->
+      <input id="taskTitle" class="form-input" placeholder="Enter task title" />
+      <!-- Date picker input for task due date -->
+      <input type="date" id="taskDate" class="form-input" />
+      <!-- Button to add the task -->
+      <button class="btn btn-primary" onclick="addTask()">
+        <i class="fas fa-plus"></i> Add Task
+      </button>
+    </div>
+  </div>
+
+  <!-- Card displaying list of all tasks -->
+  <div class="content-card">
+    <h3>Your Tasks</h3>
+    <!-- Unordered list that will be populated by JavaScript -->
+    <ul id="taskList" class="list"></ul>
+  </div>
+</section>
+
+<!-- SCHEDULE SECTION - Plan study sessions -->
+<section id="schedule" class="section hidden">
+  <div class="section-header">
+    <!-- Schedule section title with icon -->
+    <h2><i class="fas fa-calendar-alt"></i> Schedule Planner</h2>
+    <!-- Subtitle -->
+    <p>Plan your study sessions</p>
+  </div>
+  
+  <!-- Form card for adding new schedules -->
+  <div class="form-card">
+    <h3>Add Schedule</h3>
+    <!-- Form container with grouped inputs -->
+    <div class="form-group">
+      <!-- First row: Day and Subject inputs -->
+      <div class="form-row">
+        <!-- Input field for day of week -->
+        <input class="form-input" placeholder="Day (e.g. Monday)" id="day"/>
+        <!-- Input field for subject name -->
+        <input class="form-input" placeholder="Subject" id="scheduleSubject"/>
+      </div>
+      <!-- Second row: Time inputs and submit button -->
+      <div class="form-row">
+        <!-- Time picker for schedule start time -->
+        <input type="time" id="start" class="form-input"/>
+        <!-- Time picker for schedule end time -->
+        <input type="time" id="end" class="form-input"/>
+        <!-- Button to add the schedule -->
+        <button class="btn btn-primary" onclick="addSchedule()">
+          <i class="fas fa-plus"></i> Add Schedule
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Card displaying list of all schedules -->
+  <div class="content-card">
+    <h3>Your Schedule</h3>
+    <!-- Unordered list that will be populated by JavaScript -->
+    <ul id="scheduleList" class="list"></ul>
+  </div>
+</section>
+
+<!-- ANALYTICS SECTION - Track progress -->
+<section id="analytics" class="section hidden">
+  <div class="section-header">
+    <!-- Analytics section title with icon -->
+    <h2><i class="fas fa-chart-pie"></i> Progress Analytics</h2>
+    <!-- Subtitle -->
+    <p>Track your study completion progress</p>
+  </div>
+  
+  <!-- Card displaying progress analytics -->
+  <div class="content-card">
+    <div class="analytics-container">
+      <!-- Text showing overall progress percentage -->
+      <h3 id="progressText">Progress: 0%</h3>
+      <!-- Progress bar container -->
+      <div class="progress-bar">
+        <!-- Filled portion of progress bar (width changes with JavaScript) -->
+        <div id="progressFill"></div>
+      </div>
+      <!-- Additional progress statistics -->
+      <div class="progress-stats">
+        <p><strong class="stat-label">Completion Rate:</strong> <span id="completionRate">0%</span></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SETTINGS SECTION - App customization -->
+<section id="settings" class="section hidden">
+  <div class="section-header">
+    <!-- Settings section title with icon -->
+    <h2><i class="fas fa-cog"></i> Settings</h2>
+    <!-- Subtitle -->
+    <p>Customize your planner</p>
+  </div>
+  
+  <!-- Card containing app preferences -->
+  <div class="content-card">
+    <h3>Preferences</h3>
+    <!-- Settings options container -->
+    <div class="settings-group">
+      <!-- Dark mode toggle setting -->
+      <div class="setting-item">
+        <div class="setting-info">
+          <h4>Dark Mode</h4>
+          <p>Toggle between light and dark theme</p>
+        </div>
+        <!-- Button to toggle theme -->
+        <button class="btn btn-secondary" onclick="toggleTheme()">
+          <i class="fas fa-moon"></i> Toggle Theme
+        </button>
+      </div>
+      <!-- Reset data setting with danger styling -->
+      <div class="setting-item danger">
+        <div class="setting-info">
+          <h4>Reset All Data</h4>
+          <p>Clear all subjects, tasks, and schedules (cannot be undone)</p>
+        </div>
+        <!-- Button to reset all data -->
+        <button class="btn btn-danger" onclick="resetData()">
+          <i class="fas fa-trash"></i> Reset Data
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Script tag linking to external JavaScript file -->
+<script src="script.js"></script>
+</body>
+</html>
